@@ -87,10 +87,11 @@
     plantuml
     unityhub
     vscode
-    opencode.overrideAttrs
-    (finalAttrs: previousAttrs: {
-      npmDepsHash = "sha256-prx9dX7kUvs/E3zopkaPk5LXh3xJAy5sZeum/W8L7cA=";
-    })
+    (opencode.overrideAttrs (previousAttrs: {
+      node_modules = previousAttrs.node_modules.overrideAttrs {
+        outputHash = "sha256-prx9dX7kUvs/E3zopkaPk5LXh3xJAy5sZeum/W8L7cA=";
+      };
+    }))
     exercism
 
     # Info Manuals
