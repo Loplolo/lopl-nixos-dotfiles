@@ -54,6 +54,7 @@
     clang-tools
     gnumake
     cmake
+    valgrind
 
     # Java
     jdk17
