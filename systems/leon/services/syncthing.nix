@@ -1,4 +1,13 @@
 {config, ...}: {
+  systemd.tmpfiles.rules = [
+    "d /home/lopl/Documents 0755 lopl users -"
+    "d /home/lopl/Documents/Journal 0755 lopl users -"
+    "d /home/lopl/Documents/Notes 0755 lopl users -"
+    "d /home/lopl/Documents/obsidian-vault 0755 lopl users -"
+    "d /home/lopl/Documents/Anki 0755 lopl users -"
+    "d /home/lopl/Pictures 0755 lopl users -"
+  ];
+
   services.syncthing = {
     user = "lopl";
     dataDir = "/home/lopl";
