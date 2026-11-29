@@ -6,9 +6,9 @@
 }: let
   interpelli = pkgs.fetchFromGitHub {
     owner = "Loplolo";
-    rev = "bba706aafc693049ecc3369bdfc98365dfb20756";
+    rev = "main";
     repo = "interpelli-torino";
-    hash = "sha256-YOI+ua0WAP2EQyV8/5sj2PT0Hck/PF+iEXvPjaxjQdQ=";
+    hash = "sha256-Hs7cPhX8jg9J6RfB+AC/CUYAPTNs+HA2gEdMeKYdAMo=";
   };
 in {
   virtualisation.podman.enable = true;
