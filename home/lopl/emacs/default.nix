@@ -56,6 +56,9 @@ in {
         visual-fill-column
         rainbow-delimiters
         ligature
+        ace-window
+        popper
+        diff-hl
 
         # Help
         helpful

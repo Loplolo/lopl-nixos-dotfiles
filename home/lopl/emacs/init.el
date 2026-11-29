@@ -101,6 +101,159 @@
 (global-set-key (kbd "<escape>") 'keyboard-escape-quit)
 (global-set-key (kbd "C-x C-b") 'ibuffer)
 
+;; Window Management
+(winner-mode 1)
+(repeat-mode 1)
+(require 'windmove)
+
+(defun lopl/other-window-mru ()
+  "Select the most recently used window on this frame."
+  (interactive)
+  (when-let ((window (get-mru-window nil nil 'not-this-one-dummy)))
+    (select-window window)))
+
+(defun lopl/flycheck-enable ()
+  "Enable Flycheck in programming buffers.
+QuakeC uses its own Flymake backend, so leave it alone."
+  (unless (derived-mode-p 'quakec-mode)
+    (flycheck-mode 1)))
+
+(use-package ace-window
+  :bind (("C-x 4 o" . ace-window-prefix))
+  :custom
+  (aw-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l))
+  (aw-scope 'frame)
+  (aw-background nil))
+
+(defvar lopl/window-command-map
+  (let ((map (make-sparse-keymap)))
+    (define-key map (kbd "h") #'windmove-left)
+    (define-key map (kbd "j") #'windmove-down)
+    (define-key map (kbd "k") #'windmove-up)
+    (define-key map (kbd "l") #'windmove-right)
+    (define-key map (kbd "<left>") #'windmove-left)
+    (define-key map (kbd "<down>") #'windmove-down)
+    (define-key map (kbd "<up>") #'windmove-up)
+    (define-key map (kbd "<right>") #'windmove-right)
+    (define-key map (kbd "a") #'ace-window)
+    (define-key map (kbd "o") #'lopl/other-window-mru)
+    (define-key map (kbd "b") #'balance-windows)
+    (define-key map (kbd "s") #'window-toggle-side-windows)
+    (define-key map (kbd "u") #'winner-undo)
+    (define-key map (kbd "r") #'winner-redo)
+    (define-key map (kbd "d") #'delete-window)
+    (define-key map (kbd "D") #'delete-other-windows)
+    map)
+  "Prefix map for window commands, bound to C-c w.")
+
+(global-set-key (kbd "C-c w") lopl/window-command-map)
+(global-set-key (kbd "M-o") #'lopl/other-window-mru)
+
+(defun lopl/display-buffer-right (buffer)
+  "Display BUFFER in a reusable window on the right side of the frame."
+  (interactive "bDisplay buffer on the right: ")
+  (display-buffer
+   buffer
+   '((display-buffer-reuse-window display-buffer-in-side-window)
+     (side . right)
+     (slot . 0)
+     (window-width . 0.42)
+     (preserve-size . (t . nil))
+     (reusable-frames . visible))))
+
+(defun lopl/find-file-right (file)
+  "Open FILE in the reusable right side window."
+  (interactive "fOpen file on the right: ")
+  (lopl/display-buffer-right (find-file-noselect file)))
+
+(define-key lopl/window-command-map (kbd "p") #'lopl/display-buffer-right)
+(define-key lopl/window-command-map (kbd "f") #'lopl/find-file-right)
+
+(add-to-list 'display-buffer-alist
+             '((or (derived-mode . help-mode)
+                   (derived-mode . helpful-mode)
+                   (derived-mode . info-mode)
+                   (derived-mode . Man-mode))
+               (display-buffer-reuse-window display-buffer-in-side-window)
+               (side . right)
+               (slot . 0)
+               (window-width . 0.38)
+               (preserve-size . (t . nil))
+               (reusable-frames . visible)))
+
+(add-to-list 'display-buffer-alist
+             '((or (derived-mode . compilation-mode)
+                   (derived-mode . grep-mode)
+                   (derived-mode . occur-mode)
+                   (derived-mode . xref--xref-buffer-mode)
+                   (derived-mode . flycheck-error-list-mode)
+                   (derived-mode . flymake-diagnostics-buffer-mode)
+                   (derived-mode . inferior-python-mode)
+                   (derived-mode . inferior-ess-mode)
+                   (derived-mode . geiser-repl-mode)
+                   (derived-mode . jupyter-repl-mode)
+                   (derived-mode . cider-repl-mode)
+                   (derived-mode . sly-mrepl-mode))
+               (display-buffer-reuse-window display-buffer-at-bottom)
+               (window-height . 0.30)
+               (preserve-size . (nil . t))
+               (reusable-frames . visible)))
+
+(add-to-list 'display-buffer-alist
+             '((derived-mode . messages-buffer-mode)
+               (display-buffer-reuse-window display-buffer-at-bottom)
+               (window-height . 0.20)
+               (preserve-size . (nil . t))
+               (reusable-frames . visible)))
+
+(use-package popper
+  :bind (("M-`" . popper-toggle)
+         ("C-M-`" . popper-cycle)
+         ("C-c w t" . popper-toggle-type))
+  :init
+  (setq popper-reference-buffers
+        '(("\\*Messages\\*" . hide)
+          ("\\*Compile-Log\\*" . hide)
+          "\\*compilation\\*"
+          "\\*grep\\*"
+          "\\*xref\\*"
+          "\\*Occur\\*"
+          "\\*Man .*\\*"
+          "\\*Help\\*"
+          "\\*Apropos\\*"
+          "\\*Warnings\\*"
+          "\\*Backtrace\\*"
+          "\\*Flycheck errors\\*"
+          "\\*Flymake diagnostics.*\\*"
+          "\\*Python\\*"
+          "\\*Python Shell\\*"
+          "\\*R\\*"
+          "\\*R dired\\*"
+          "\\*ielm\\*"
+          "\\*Geiser.*\\*"
+          "\\*cider-repl.*\\*"
+          "\\*slime-repl.*\\*"
+          "\\*jupyter.*\\*"
+          help-mode
+          helpful-mode
+          compilation-mode
+          grep-mode
+          occur-mode
+          xref--xref-buffer-mode
+          flycheck-error-list-mode
+          flymake-diagnostics-buffer-mode
+          inferior-python-mode
+          inferior-ess-mode
+          geiser-repl-mode
+          jupyter-repl-mode
+          cider-repl-mode
+          sly-mrepl-mode))
+  (popper-mode +1)
+  (popper-echo-mode +1)
+  :config
+  (setq popper-display-control nil
+        popper-group-function #'popper-group-by-projectile))
+
 ;; General Editing
 
 (setq-default indent-tabs-mode nil)
@@ -225,7 +378,10 @@
 
 (use-package projectile
   :diminish projectile-mode
-  :custom (projectile-completion-system 'helm)
+  :init (projectile-mode 1)
+  :custom
+  (projectile-completion-system 'helm)
+  (projectile-sort-order 'recentf)
   :bind-keymap ("C-c p" . projectile-command-map))
 
 (use-package magit
@@ -404,9 +560,24 @@
   :hook (company-mode . company-box-mode))
 
 (use-package flycheck
+  :hook (prog-mode . lopl/flycheck-enable)
+  :custom
+  (flycheck-indication-mode 'right-fringe)
+  (flycheck-display-errors-delay 0.3)
   :bind (:map flycheck-mode-map
               ("M-n" . flycheck-next-error)
               ("M-p" . flycheck-previous-error)))
+
+(setq xref-auto-jump-to-first-definition t
+      xref-show-definitions-function #'xref-show-definitions-completing-read
+      xref-search-program 'ripgrep)
+
+(use-package diff-hl
+  :hook ((prog-mode . diff-hl-mode)
+         (dired-mode . diff-hl-dired-mode)
+         (magit-post-refresh . diff-hl-magit-post-refresh))
+  :config
+  (diff-hl-flydiff-mode 1))
 
 (use-package dap-mode
   :after (lsp-mode)
@@ -443,8 +614,18 @@
 
 (use-package treemacs
   :commands (treemacs)
-  :bind (("C-c e" . treemacs))
+  :bind (("C-c e" . treemacs)
+         ("C-c E" . treemacs-find-file))
   :hook (treemacs-mode . (lambda () (display-line-numbers-mode -1)))
+  :custom
+  (treemacs-position 'left)
+  (treemacs-width 30)
+  (treemacs-width-is-initially-locked t)
+  (treemacs-is-never-other-window t)
+  (treemacs-show-hidden-files nil)
+  (treemacs-indentation 2)
+  (treemacs-space-between-root-nodes nil)
+  (treemacs-git-mode 'deferred)
   :config
   (treemacs-follow-mode t)
   (treemacs-filewatch-mode t)
@@ -789,19 +970,27 @@
   :hook (eshell-mode . (lambda () (display-line-numbers-mode -1))))
 
 ;; Vterm & toggle
-(use-package vterm)
+(use-package vterm
+  :hook (vterm-mode . (lambda () (display-line-numbers-mode -1))))
+
 (use-package vterm-toggle
   :custom
   (vterm-toggle-fullscreen-p nil)
-  (vterm-toggle-reset-window-configration-after-exit t)
+  (vterm-toggle-scope 'project)
+  (vterm-toggle-project-root t)
+  (vterm-toggle-hide-method 'delete-window)
+  (vterm-toggle-reset-window-configration-after-exit 'kill-window-only)
   :config
   (global-set-key (kbd "C-`") #'vterm-toggle)
   (define-key vterm-mode-map (kbd "C-`") #'vterm-toggle)
-  (add-to-list 'display-buffer-alist '("^vterm-toggle.*"
-                                       (display-buffer-reuse-window display-buffer-at-bottom)
-                                       (dedicated . t)
-                                       (reusable-frames . visible)
-                                       (window-height . 0.3))))
+  (add-to-list 'display-buffer-alist
+               '((derived-mode . vterm-mode)
+                 (display-buffer-reuse-window display-buffer-in-side-window)
+                 (side . bottom)
+                 (slot . 0)
+                 (window-height . 0.28)
+                 (preserve-size . (nil . t))
+                 (reusable-frames . visible))))
 (use-package eshell-vterm)
 
 (use-package quickrun
