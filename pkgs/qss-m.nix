@@ -26,6 +26,13 @@ stdenv.mkDerivation (finalAttrs: {
 
   sourceRoot = "${finalAttrs.src.name}/Quake";
 
+  postPatch = ''
+    sed -i \
+      's/q_snprintf(value, sizeof(value), "%d\.%d\.%d%s", MAD_VERSION_MAJOR,/q_snprintf(value, sizeof(value), "%s", MAD_VERSION);/' \
+      menu.c
+    sed -i '/MAD_VERSION_MINOR, MAD_VERSION_PATCH, MAD_VERSION_EXTRA);/d' menu.c
+  '';
+
   nativeBuildInputs = [pkg-config];
 
   buildInputs = [

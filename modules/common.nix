@@ -34,6 +34,8 @@
   };
 
   nixpkgs.config.allowUnfree = true;
+  # Build-time dependency of deadlock-mod-manager
+  nixpkgs.config.permittedInsecurePackages = ["pnpm-11.27.0"];
 
   # Users
   programs.zsh = {

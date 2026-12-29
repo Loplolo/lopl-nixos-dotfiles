@@ -2,7 +2,22 @@
   pkgs,
   pkgs-stable,
   ...
-}: {
+}: let
+  discord = pkgs.discord.override {
+    unwrappedDiscord = pkgs.discord.unwrappedDiscord.overrideAttrs (old: {
+      nativeBuildInputs = old.nativeBuildInputs ++ [pkgs.jq];
+      postInstall =
+        (old.postInstall or "")
+        + ''
+          for app in $out/opt/*/; do
+            jq --arg root "''${app}modules" '. + { disableUpdater: true, localModulesRoot: $root }' \
+              "$app/resources/build_info.json" > build_info.json
+            install -m444 build_info.json "$app/resources/build_info.json"
+          done
+        '';
+    });
+  };
+in {
   programs.info.enable = true;
 
   programs.obs-studio = {
@@ -87,11 +102,7 @@
     plantuml
     unityhub
     vscode
-    (opencode.overrideAttrs (previousAttrs: {
-      node_modules = previousAttrs.node_modules.overrideAttrs {
-        outputHash = "sha256-prx9dX7kUvs/E3zopkaPk5LXh3xJAy5sZeum/W8L7cA=";
-      };
-    }))
+    opencode
     exercism
 
     # Info Manuals
@@ -183,6 +194,7 @@
     ))
 
     # Games
+    deadlock-mod-manager
     gamemode
     gzdoom
     nethack
@@ -197,14 +209,13 @@
 
     # Quake Engines
     darkplaces
-    fteqw-latest
+    fteqw
     ironwail
     qss-m
     quakespasm
 
     # Quake Modding
     ericw-tools
-    fteqcc
     paktool
     slade
     trenchbroom-appimage

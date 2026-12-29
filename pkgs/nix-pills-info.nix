@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
 
   src = fetchurl {
     url = "https://nixos.org/guides/nix-pills/nix-pills.epub";
-    hash = "sha256-izWrgh7lyLJDUUyc3yMYQdUBy6yeHsaPFRUxc4vczb4=";
+    hash = "sha256-XVbV5Vq9VjfOXt6VGNcFvA/TyT3dTQC2oUGxI8nb3cM=";
   };
 
   dontUnpack = true;
