@@ -674,9 +674,40 @@ QuakeC uses its own Flymake backend, so leave it alone."
   :ensure nil
   :custom (c-ts-mode-indent-offset 4))
 
-(use-package cmake-mode
-  :mode (("CMakeLists\\.txt\\'" . cmake-mode)
-         ("\\.cmake\\'"         . cmake-mode)))
+(use-package modern-cpp-font-lock
+  :hook ((c++-mode . modern-c++-font-lock-mode)
+         (c++-ts-mode . modern-c++-font-lock-mode)))
+
+(use-package clang-format)
+
+(use-package cmake-ts-mode
+  :ensure nil
+  :mode (("CMakeLists\\.txt\\'" . cmake-ts-mode)
+         ("\\.cmake\\'"         . cmake-ts-mode)))
+
+(defun lopl/cpp-configure ()
+  "Configure the CMake project and export a compilation database."
+  (interactive)
+  (let ((default-directory (or (projectile-project-root) default-directory)))
+    (compile "cmake -B build -S . -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_BUILD_TYPE=Debug")))
+
+(defun lopl/cpp-build ()
+  "Build the CMake project."
+  (interactive)
+  (let ((default-directory (or (projectile-project-root) default-directory)))
+    (compile "cmake --build build --parallel")))
+
+(defun lopl/c++-bind-keys (map)
+  (define-key map (kbd "C-c C-f") #'clang-format-buffer)
+  (define-key map (kbd "C-c C-h") #'ff-find-other-file)
+  (define-key map (kbd "<f6>") #'lopl/cpp-configure)
+  (define-key map (kbd "<f7>") #'lopl/cpp-build))
+
+(with-eval-after-load 'cc-mode
+  (lopl/c++-bind-keys c-mode-base-map))
+
+(with-eval-after-load 'c-ts-mode
+  (lopl/c++-bind-keys c-ts-base-mode-map))
 
 (with-eval-after-load 'lsp-clangd
   (setq lsp-clients-clangd-args
@@ -685,10 +716,12 @@ QuakeC uses its own Flymake backend, so leave it alone."
           "--clang-tidy"
           "--completion-style=detailed"
           "--header-insertion=iwyu"
-          "--header-insertion-decorators=0")))
+          "--header-insertion-decorators=0"
+          "--all-scopes-completion"
+          "--pch-storage=memory")))
 
 (use-package treesit-auto
-  :config 
+  :config
   (setq treesit-auto-langs (delq 'latex treesit-auto-langs))
   (global-treesit-auto-mode))
 

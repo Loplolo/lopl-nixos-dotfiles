@@ -146,7 +146,8 @@ in {
         cargo-transient
 
         # C/C++
-        cmake-mode
+        modern-cpp-font-lock
+        clang-format
 
         # Web
         web-mode

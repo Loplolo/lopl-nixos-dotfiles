@@ -50,10 +50,12 @@
     clippy
 
     # C/C++
-    gcc
+    clang
     clang-tools
     gnumake
     cmake
+    gdb
+    lldb
     valgrind
 
     # Java
