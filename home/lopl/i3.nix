@@ -210,6 +210,10 @@ in {
         # Startup programs
         startup = [
           {
+            command = "autorandr --change";
+            notification = false;
+          }
+          {
             command = "blueman-applet";
             notification = false;
           }

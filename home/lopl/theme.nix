@@ -17,6 +17,7 @@ in {
     enable = true;
     overlays.enable = false;
     image = wallpaper;
+    imageScalingMode = "fit";
 
     polarity = lib.mkDefault "dark";
     base16Scheme = scheme polarity;
