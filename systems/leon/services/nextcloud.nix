@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }: {
@@ -76,7 +77,7 @@
     "d /var/lib/syncthing 0750 syncthing syncthing -"
   ];
 
-  systemd.services.phpfpm-nextcloud.serviceConfig.UMask = "0002";
+  systemd.services.phpfpm-nextcloud.serviceConfig.UMask = lib.mkForce "0002";
   systemd.services.nextcloud-cron.serviceConfig.UMask = "0002";
 
   systemd.services.media-permissions = {

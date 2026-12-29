@@ -8,7 +8,7 @@
     owner = "Loplolo";
     rev = "main";
     repo = "interpelli-torino";
-    hash = "sha256-Hs7cPhX8jg9J6RfB+AC/CUYAPTNs+HA2gEdMeKYdAMo=";
+    hash = "sha256-KZutacWDrLmW1dpLuiKk0J4H2xQAsWjqwa6ffwnm1PE=";
   };
 in {
   virtualisation.podman.enable = true;

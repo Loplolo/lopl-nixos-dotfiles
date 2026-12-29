@@ -9,7 +9,7 @@
       "github.com/caddy-dns/cloudflare@v0.2.4"
       "github.com/mholt/caddy-l4@v0.1.2"
     ];
-    hash = "sha256-eGv+I4CceOEqWrMs5fTWPrTF3DBXtB+0vu3Ndw4yArE=";
+    hash = "sha256-TMEZRQ8RuzLveKMjDca0if5sClIwBg+9IYsA0nEYVHU=";
   };
 in {
   services.caddy = {
@@ -23,20 +23,9 @@ in {
 
     globalConfig = ''
       acme_dns cloudflare {env.CF_API_TOKEN}
-
-      # Requests from cloudflared carry the visitor's real IP.
       servers {
         trusted_proxies static 127.0.0.1/32 ::1/128
         client_ip_headers Cf-Connecting-IP
-      }
-
-      layer4 {
-        # Wingo's server
-        :25565 {
-          route {
-            proxy 100.92.106.16:25565
-          }
-        }
       }
     '';
 
