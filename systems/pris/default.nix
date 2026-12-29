@@ -41,7 +41,28 @@
         };
       };
     };
+    hooks.predetect = {
+      "10-wait-for-monitors" = ''
+        i=0
+        while [ "$i" -lt 20 ]; do
+          if ${pkgs.xrandr}/bin/xrandr --query 2>/dev/null \
+               | ${pkgs.gnugrep}/bin/grep -q '^DP-0 connected' \
+             && ${pkgs.xrandr}/bin/xrandr --query 2>/dev/null \
+               | ${pkgs.gnugrep}/bin/grep -q '^HDMI-0 connected'; then
+            exit 0
+          fi
+          i=$((i + 1))
+          ${pkgs.coreutils}/bin/sleep 1
+        done
+        exit 0
+      '';
+    };
   };
+
+  systemd.services.autorandr.serviceConfig.ExecStart = lib.mkForce [
+    "${pkgs.autorandr}/bin/autorandr --batch --change --force --default ${config.services.autorandr.defaultTarget}"
+  ];
+
   # VR
   services.wivrn = {
     enable = true;
@@ -100,6 +121,16 @@
     Enable = "Source,Sink,Media,Socket";
   };
 
+  systemd.services.bluetooth-resume = {
+    description = "Restart Bluetooth after resume";
+    wantedBy = ["sleep.target"];
+    after = ["sleep.target"];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.systemd}/bin/systemctl restart bluetooth.service";
+    };
+  };
+
   # Enable Printing
   services.printing.drivers = with pkgs; [
     cups-filters
@@ -124,6 +155,7 @@
     "btusb.enable_autosuspend=0"
   ];
   hardware.nvidia-container-toolkit.enable = true;
+  systemd.services.nvidia-container-toolkit-cdi-generator.restartIfChanged = false;
 
   # GameMode
   programs.gamemode.enable = true;
@@ -147,11 +179,6 @@
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
-  powerManagement.resumeCommands = ''
-    sleep 3
-      ${pkgs.autorandr}/bin/autorandr --batch --change --force --default default
-  '';
-
   environment.variables = {
     __GLX_VENDOR_LIBRARY_NAME = "nvidia";
     __GL_GSYNC_ALLOWED = "1";
