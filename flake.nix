@@ -24,6 +24,9 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
+    nix-openclaw.url = "github:openclaw/nix-openclaw";
+    nix-openclaw.inputs.nixpkgs.follows = "nixpkgs";
+
     vintagestory-nix.url = "git+https://codeberg.org/PierreBorine/vintagestory-nix";
     vintagestory-nix.inputs.nixpkgs.follows = "nixpkgs";
   };
