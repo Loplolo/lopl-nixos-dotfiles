@@ -173,8 +173,7 @@ Tutti gli output vanno in `/var/lib/openclaw/output/`.
 
 ### 21. `homelab-maps` (mappe di punti / reference map su Nextcloud)
 
-Ogni mappa è salvata su Nextcloud come singolo file GPX direttamente in
-`/Maps/<slug>.gpx` (nessuna sottocartella per mappa). È leggibile dall'agente
+Ogni mappa è salvata su Nextcloud come singolo file GPX in /Maps/<NomeMappa>/<slug>.gpx. È leggibile dall'agente
 con `show` o `get` (GPX completo), modificabile/gestibile con i comandi sotto
 e ricercabile con `find`; il file è anche ottenibile con `homelab-nc get`.
 I metadati extra (categoria, indirizzo, note, tag) sono nei waypoint GPX.
@@ -211,7 +210,9 @@ I metadati extra (categoria, indirizzo, note, tag) sono nei waypoint GPX.
   (richiede sempre `--confirm`).
 - `homelab-maps export <mappa>` — scarica una copia GPX in
   `/var/lib/openclaw/output/` e stampa il path.
-
+- `homelab-maps sync <mappa> [--category <cat>]` — sincronizza i punti della
+  mappa come preferiti in Nextcloud Maps tramite API REST (evita duplicati;
+  di default usa il nome della mappa come categoria).
 Categorie comuni riconosciute: tabaccheria, locker/punto di ritiro,
 farmacia, supermercato, bar, caffè, ristorante, pizzeria, edicola,
 cartoleria, libreria, posta, banca, bancomat, benzinaio, colonnina,
@@ -221,7 +222,7 @@ ferramenta, fioraio, ottico, gioielleria, abbigliamento, scarpe,
 elettronica, telefonia, biciclette, auto, animali, distributore automatico.
 Per una categoria senza luogo specifica `--near <luogo>` (es.
 `homelab-maps search tabaccheria --near "Milano Centrale"`).
-Per condividere un file: `homelab-nc share /Maps/<slug>.gpx [--days N]`.
+Per condividere un file: `homelab-nc share /Maps/<NomeMappa>/<slug>.gpx [--days N]`.
 
 ### 22. `homelab-finance` (finanze personali e pagamenti ricorrenti in Excel)
 

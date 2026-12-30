@@ -36,11 +36,40 @@ class MapsError(Exception):
 
 
 STOPWORDS = {
-    "vicino", "a", "ad", "al", "allo", "alla", "ai", "agli", "alle",
-    "di", "del", "dello", "della", "dei", "degli", "delle",
-    "in", "nel", "nello", "nella", "nei", "negli", "nelle",
-    "presso", "zona", "dintorni", "intorno",
-    "da", "dal", "dallo", "dalla", "dai", "dagli", "dalle",
+    "vicino",
+    "a",
+    "ad",
+    "al",
+    "allo",
+    "alla",
+    "ai",
+    "agli",
+    "alle",
+    "di",
+    "del",
+    "dello",
+    "della",
+    "dei",
+    "degli",
+    "delle",
+    "in",
+    "nel",
+    "nello",
+    "nella",
+    "nei",
+    "negli",
+    "nelle",
+    "presso",
+    "zona",
+    "dintorni",
+    "intorno",
+    "da",
+    "dal",
+    "dallo",
+    "dalla",
+    "dai",
+    "dagli",
+    "dalle",
 }
 
 TAG_LABELS = {
@@ -104,8 +133,30 @@ TAG_LABELS = {
 }
 
 CATEGORY_DEFS = [
-    (["tabaccheria", "tabaccherie", "tabacchi", "tabaccaio"], "Tabaccheria", ['["shop"="tobacco"]'], ["tabacc"]),
-    (["locker", "lockers", "parcel locker", "punto locker", "punti locker", "armadietto", "armadietti", "punto di ritiro", "punti di ritiro", "punto ritiro", "punti ritiro"], "Locker", ['["amenity"="parcel_locker"]'], []),
+    (
+        ["tabaccheria", "tabaccherie", "tabacchi", "tabaccaio"],
+        "Tabaccheria",
+        ['["shop"="tobacco"]'],
+        ["tabacc"],
+    ),
+    (
+        [
+            "locker",
+            "lockers",
+            "parcel locker",
+            "punto locker",
+            "punti locker",
+            "armadietto",
+            "armadietti",
+            "punto di ritiro",
+            "punti di ritiro",
+            "punto ritiro",
+            "punti ritiro",
+        ],
+        "Locker",
+        ['["amenity"="parcel_locker"]'],
+        [],
+    ),
     (["farmacia", "farmacie"], "Farmacia", ['["amenity"="pharmacy"]'], ["farmac"]),
     (["supermercato", "supermercati"], "Supermercato", ['["shop"="supermarket"]'], []),
     (["bar"], "Bar", ['["amenity"="bar"]'], []),
@@ -115,26 +166,66 @@ CATEGORY_DEFS = [
     (["fast food", "fastfood"], "Fast food", ['["amenity"="fast_food"]'], []),
     (["pub"], "Pub", ['["amenity"="pub"]'], []),
     (["gelateria", "gelaterie"], "Gelateria", ['["amenity"="ice_cream"]'], []),
-    (["panetteria", "panetterie", "panettiere", "forno"], "Panetteria", ['["shop"="bakery"]'], []),
-    (["macelleria", "macellerie", "macellaio"], "Macelleria", ['["shop"="butcher"]'], []),
+    (
+        ["panetteria", "panetterie", "panettiere", "forno"],
+        "Panetteria",
+        ['["shop"="bakery"]'],
+        [],
+    ),
+    (
+        ["macelleria", "macellerie", "macellaio"],
+        "Macelleria",
+        ['["shop"="butcher"]'],
+        [],
+    ),
     (["pescheria", "pescherie"], "Pescheria", ['["shop"="seafood"]'], []),
-    (["fruttivendolo", "fruttivendoli", "frutta e verdura"], "Fruttivendolo", ['["shop"="greengrocer"]'], []),
-    (["alimentari", "negozio alimentari"], "Alimentari", ['["shop"~"convenience|grocery|greengrocer"]'], []),
+    (
+        ["fruttivendolo", "fruttivendoli", "frutta e verdura"],
+        "Fruttivendolo",
+        ['["shop"="greengrocer"]'],
+        [],
+    ),
+    (
+        ["alimentari", "negozio alimentari"],
+        "Alimentari",
+        ['["shop"~"convenience|grocery|greengrocer"]'],
+        [],
+    ),
     (["edicola", "edicole"], "Edicola", ['["shop"="news_agent"]'], []),
     (["cartoleria", "cartolerie"], "Cartoleria", ['["shop"="stationery"]'], []),
     (["libreria", "librerie"], "Libreria", ['["shop"="books"]'], []),
-    (["posta", "poste", "ufficio postale", "uffici postali"], "Ufficio postale", ['["amenity"="post_office"]'], []),
+    (
+        ["posta", "poste", "ufficio postale", "uffici postali"],
+        "Ufficio postale",
+        ['["amenity"="post_office"]'],
+        [],
+    ),
     (["banca", "banche"], "Banca", ['["amenity"="bank"]'], []),
     (["bancomat", "atm"], "Bancomat", ['["amenity"="atm"]'], []),
-    (["benzinaio", "benzinai", "distributore carburante", "distributori carburante"], "Benzinaio", ['["amenity"="fuel"]'], []),
-    (["ricarica elettrica", "colonnina", "colonnine", "colonnina elettrica"], "Colonnina di ricarica", ['["amenity"="charging_station"]'], []),
+    (
+        ["benzinaio", "benzinai", "distributore carburante", "distributori carburante"],
+        "Benzinaio",
+        ['["amenity"="fuel"]'],
+        [],
+    ),
+    (
+        ["ricarica elettrica", "colonnina", "colonnine", "colonnina elettrica"],
+        "Colonnina di ricarica",
+        ['["amenity"="charging_station"]'],
+        [],
+    ),
     (["parcheggio", "parcheggi"], "Parcheggio", ['["amenity"="parking"]'], []),
     (["ospedale", "ospedali"], "Ospedale", ['["amenity"="hospital"]'], []),
     (["medico", "medici"], "Medico", ['["amenity"="doctors"]'], []),
     (["dentista", "dentisti"], "Dentista", ['["amenity"="dentist"]'], []),
     (["veterinario", "veterinari"], "Veterinario", ['["amenity"="veterinary"]'], []),
     (["stazione", "stazioni"], "Stazione", ['["railway"="station"]'], []),
-    (["fermata autobus", "fermate autobus", "fermata bus"], "Fermata bus", ['["highway"="bus_stop"]'], []),
+    (
+        ["fermata autobus", "fermate autobus", "fermata bus"],
+        "Fermata bus",
+        ['["highway"="bus_stop"]'],
+        [],
+    ),
     (["taxi"], "Taxi", ['["amenity"="taxi"]'], []),
     (["palestra", "palestre"], "Palestra", ['["leisure"="fitness_centre"]'], []),
     (["piscina", "piscine"], "Piscina", ['["leisure"="swimming_pool"]'], []),
@@ -142,7 +233,12 @@ CATEGORY_DEFS = [
     (["museo", "musei"], "Museo", ['["tourism"="museum"]'], []),
     (["hotel", "albergo", "alberghi"], "Hotel", ['["tourism"="hotel"]'], []),
     (["ostello", "ostelli"], "Ostello", ['["tourism"="hostel"]'], []),
-    (["lavanderia", "lavanderie"], "Lavanderia", ['["shop"~"laundry|dry_cleaning"]'], []),
+    (
+        ["lavanderia", "lavanderie"],
+        "Lavanderia",
+        ['["shop"~"laundry|dry_cleaning"]'],
+        [],
+    ),
     (["parrucchiere", "parrucchieri"], "Parrucchiere", ['["shop"="hairdresser"]'], []),
     (["barbiere", "barbieri"], "Barbiere", ['["shop"="hairdresser"]'], []),
     (["estetista", "centro estetico"], "Centro estetico", ['["shop"="beauty"]'], []),
@@ -150,16 +246,47 @@ CATEGORY_DEFS = [
     (["fioraio", "fiorai", "fiorista"], "Fioraio", ['["shop"="florist"]'], []),
     (["ottico", "ottici"], "Ottico", ['["shop"="optician"]'], []),
     (["gioielleria", "gioiellerie"], "Gioielleria", ['["shop"="jewelry"]'], []),
-    (["abbigliamento", "negozio abbigliamento"], "Abbigliamento", ['["shop"="clothes"]'], []),
+    (
+        ["abbigliamento", "negozio abbigliamento"],
+        "Abbigliamento",
+        ['["shop"="clothes"]'],
+        [],
+    ),
     (["scarpe", "calzature"], "Calzature", ['["shop"="shoes"]'], []),
-    (["elettronica", "negozio elettronica"], "Elettronica", ['["shop"="electronics"]'], []),
-    (["telefonia", "negozio telefonia", "cellulare"], "Telefonia", ['["shop"="mobile_phone"]'], []),
-    (["bicicletta", "biciclette", "bici", "negozio bici"], "Biciclette", ['["shop"="bicycle"]'], []),
+    (
+        ["elettronica", "negozio elettronica"],
+        "Elettronica",
+        ['["shop"="electronics"]'],
+        [],
+    ),
+    (
+        ["telefonia", "negozio telefonia", "cellulare"],
+        "Telefonia",
+        ['["shop"="mobile_phone"]'],
+        [],
+    ),
+    (
+        ["bicicletta", "biciclette", "bici", "negozio bici"],
+        "Biciclette",
+        ['["shop"="bicycle"]'],
+        [],
+    ),
     (["auto", "auto usate", "concessionaria"], "Auto", ['["shop"="car"]'], []),
     (["ricambi", "ricambi auto"], "Ricambi auto", ['["shop"="car_parts"]'], []),
-    (["animali", "negozio animali", "pet shop"], "Negozio animali", ['["shop"="pet"]'], []),
-    (["distributore automatico", "distributori automatici"], "Distributore automatico", ['["amenity"="vending_machine"]'], []),
+    (
+        ["animali", "negozio animali", "pet shop"],
+        "Negozio animali",
+        ['["shop"="pet"]'],
+        [],
+    ),
+    (
+        ["distributore automatico", "distributori automatici"],
+        "Distributore automatico",
+        ['["amenity"="vending_machine"]'],
+        [],
+    ),
 ]
+
 
 def normalize_text(value):
     value = unicodedata.normalize("NFKD", value or "")
@@ -213,7 +340,9 @@ def nc_norm(path):
 
 def auth_config():
     user = NC_USER.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "")
-    password = NC_APP_PASSWORD.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "")
+    password = (
+        NC_APP_PASSWORD.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "")
+    )
     return f'user = "{user}:{password}"\n'.encode()
 
 
@@ -230,8 +359,16 @@ def nc_request(method, path, body=None, headers=None):
     if not (NC_BASE_URL and NC_USER and NC_APP_PASSWORD):
         raise MapsError("configurazione Nextcloud mancante")
     args = [
-        "curl", "-sS", "--max-time", "30", "-K", "-",
-        "-X", method, "-w", "\n%{http_code}",
+        "curl",
+        "-sS",
+        "--max-time",
+        "30",
+        "-K",
+        "-",
+        "-X",
+        method,
+        "-w",
+        "\n%{http_code}",
     ]
     for header in headers or []:
         args.extend(["-H", header])
@@ -245,13 +382,17 @@ def nc_request(method, path, body=None, headers=None):
         args.extend(["--data-binary", "@" + tmp])
     args.append(dav_url(path))
     try:
-        result = subprocess.run(args, input=auth_config(), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        result = subprocess.run(
+            args, input=auth_config(), stdout=subprocess.PIPE, stderr=subprocess.PIPE
+        )
     finally:
         if tmp:
             os.unlink(tmp)
     if result.returncode != 0:
         message = result.stderr.decode("utf-8", "replace").strip()
-        raise MapsError("Nextcloud non raggiungibile" + (": " + message if message else ""))
+        raise MapsError(
+            "Nextcloud non raggiungibile" + (": " + message if message else "")
+        )
     output = result.stdout.decode("utf-8", "replace")
     if "\n" in output:
         payload, code_text = output.rsplit("\n", 1)
@@ -317,8 +458,100 @@ def nc_propfind(path, depth=1):
         raise MapsError("risposta PROPFIND Nextcloud non valida")
 
 
-def map_path(slug):
-    return f"{MAPS_ROOT}/{slug}.gpx"
+MAPS_API_BASE = "/index.php/apps/maps/api/1.0"
+
+
+def nc_maps_api(method, endpoint, payload=None):
+    if not (NC_BASE_URL and NC_USER and NC_APP_PASSWORD):
+        raise MapsError("configurazione Nextcloud mancante")
+    url = NC_BASE_URL.rstrip("/") + MAPS_API_BASE + endpoint
+    args = [
+        "curl",
+        "-sS",
+        "--max-time",
+        "30",
+        "-K",
+        "-",
+        "-X",
+        method,
+        "-H",
+        "OCS-APIREQUEST: true",
+        "-H",
+        "Accept: application/json",
+        "-w",
+        "\n%{http_code}",
+    ]
+    tmp = None
+    if payload is not None:
+        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        handle = tempfile.NamedTemporaryFile(delete=False)
+        handle.write(data)
+        handle.close()
+        tmp = handle.name
+        args.extend(
+            ["-H", "Content-Type: application/json", "--data-binary", "@" + tmp]
+        )
+    args.append(url)
+    try:
+        result = subprocess.run(
+            args, input=auth_config(), stdout=subprocess.PIPE, stderr=subprocess.PIPE
+        )
+    finally:
+        if tmp:
+            os.unlink(tmp)
+    if result.returncode != 0:
+        message = result.stderr.decode("utf-8", "replace").strip()
+        raise MapsError(
+            "Nextcloud Maps API non raggiungibile" + (": " + message if message else "")
+        )
+    output = result.stdout.decode("utf-8", "replace")
+    body, code_text = output.rsplit("\n", 1) if "\n" in output else ("", output)
+    try:
+        code = int(code_text.strip())
+    except ValueError:
+        code = 0
+    if code == 404:
+        raise MapsError(f"endpoint Nextcloud Maps non trovato (HTTP 404): {endpoint}")
+    if code not in (200, 201, 204):
+        raise MapsError(f"API Nextcloud Maps fallita (HTTP {code}): {body[:200]}")
+    if not body.strip():
+        return None
+    try:
+        return json.loads(body)
+    except ValueError:
+        raise MapsError("risposta JSON Nextcloud Maps non valida")
+
+
+def maps_list_favorites():
+    data = nc_maps_api("GET", "/favorites")
+    return data if isinstance(data, list) else []
+
+
+def maps_create_favorite(name, lat, lon, category="", comment=""):
+    payload = {
+        "name": clean_text(name) or "Punto",
+        "lat": round(float(lat), 7),
+        "lng": round(float(lon), 7),
+        "category": clean_text(category),
+        "comment": clean_text(comment),
+    }
+    return nc_maps_api("POST", "/favorites", payload=payload)
+
+
+def map_folder_name(name=None, slug=None):
+    raw = clean_text(name) or str(slug or "").strip()
+    raw = raw.replace("/", " ").replace("\\", " ")
+    safe = re.sub(r'[:*?"<>|]+', "", raw)
+    safe = " ".join(safe.split()).strip(" .")
+    return safe or slugify(raw) or "mappa"
+
+
+def map_dir(slug, name=None):
+    return f"{MAPS_ROOT}/{map_folder_name(name=name, slug=slug)}"
+
+
+def map_path(slug, name=None):
+    return f"{map_dir(slug, name=name)}/{slug}.gpx"
 
 
 def gpx_tag(name, namespace=GPX_NS):
@@ -328,7 +561,9 @@ def gpx_tag(name, namespace=GPX_NS):
 def render_gpx(data):
     root = ET.Element(gpx_tag("gpx"), {"version": "1.1", "creator": "homelab-maps"})
     metadata = ET.SubElement(root, gpx_tag("metadata"))
-    ET.SubElement(metadata, gpx_tag("name")).text = clean_text(data.get("name") or data.get("slug"))
+    ET.SubElement(metadata, gpx_tag("name")).text = clean_text(
+        data.get("name") or data.get("slug")
+    )
     description = clean_text(data.get("description"))
     if description:
         ET.SubElement(metadata, gpx_tag("desc")).text = description
@@ -349,8 +584,12 @@ def render_gpx(data):
         lon = float(coords[0])
         lat = float(coords[1])
         props = feature.get("properties") or {}
-        wpt = ET.SubElement(root, gpx_tag("wpt"), {"lat": f"{lat:.7f}", "lon": f"{lon:.7f}"})
-        ET.SubElement(wpt, gpx_tag("name")).text = clean_text(props.get("name") or props.get("id") or "Punto")
+        wpt = ET.SubElement(
+            root, gpx_tag("wpt"), {"lat": f"{lat:.7f}", "lon": f"{lon:.7f}"}
+        )
+        ET.SubElement(wpt, gpx_tag("name")).text = clean_text(
+            props.get("name") or props.get("id") or "Punto"
+        )
         desc_parts = []
         for key in ("category", "address", "description"):
             value = clean_text(props.get(key))
@@ -382,10 +621,14 @@ def render_gpx(data):
                 tags, ensure_ascii=False, sort_keys=True
             )
     ET.indent(root, space="  ")
-    return '<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        + ET.tostring(root, encoding="unicode")
+        + "\n"
+    )
 
 
-def parse_gpx(text, slug):
+def parse_gpx(text, slug, path=None):
     try:
         root = ET.fromstring(text)
     except ET.ParseError:
@@ -402,8 +645,12 @@ def parse_gpx(text, slug):
         updated = clean_text(metadata.findtext("g:time", default="", namespaces=ns))
         map_ext = metadata.find("g:extensions/hm:map", ns)
         if map_ext is not None:
-            created = clean_text(map_ext.findtext("hm:created", default="", namespaces=ns))
-            hm_updated = clean_text(map_ext.findtext("hm:updated", default="", namespaces=ns))
+            created = clean_text(
+                map_ext.findtext("hm:created", default="", namespaces=ns)
+            )
+            hm_updated = clean_text(
+                map_ext.findtext("hm:updated", default="", namespaces=ns)
+            )
             if hm_updated:
                 updated = hm_updated
     if not name:
@@ -432,10 +679,14 @@ def parse_gpx(text, slug):
                 ("osm", "osm"),
                 ("added", "added"),
             ]:
-                value = clean_text(point_ext.findtext("hm:" + tag_name, default="", namespaces=ns))
+                value = clean_text(
+                    point_ext.findtext("hm:" + tag_name, default="", namespaces=ns)
+                )
                 if value:
                     props[prop_key] = value
-            tags_text = clean_text(point_ext.findtext("hm:tags", default="", namespaces=ns))
+            tags_text = clean_text(
+                point_ext.findtext("hm:tags", default="", namespaces=ns)
+            )
             if tags_text:
                 try:
                     parsed_tags = json.loads(tags_text)
@@ -452,7 +703,9 @@ def parse_gpx(text, slug):
             name_value = props.get("category") or "Punto"
         fid = clean_text(props.get("id"))
         if not fid:
-            seed = props.get("osm") or f"{lat:.7f},{lon:.7f}|{normalize_text(name_value)}"
+            seed = (
+                props.get("osm") or f"{lat:.7f},{lon:.7f}|{normalize_text(name_value)}"
+            )
             fid = "p-" + hashlib.sha1(seed.encode("utf-8")).hexdigest()[:8]
         base = fid
         suffix = 2
@@ -471,13 +724,17 @@ def parse_gpx(text, slug):
             "type": "Feature",
             "id": fid,
             "properties": props,
-            "geometry": {"type": "Point", "coordinates": [round(lon, 7), round(lat, 7)]},
+            "geometry": {
+                "type": "Point",
+                "coordinates": [round(lon, 7), round(lat, 7)],
+            },
         }
         features.append(feature)
     return {
         "type": "FeatureCollection",
         "name": name,
         "slug": slug,
+        "path": path or map_path(slug, name=name),
         "description": description,
         "created": created or updated,
         "updated": updated or created,
@@ -485,58 +742,92 @@ def parse_gpx(text, slug):
     }
 
 
-def load_map_by_slug(slug):
-    if not slug:
-        return None
-    text = nc_get(map_path(slug))
-    if text is None:
-        return None
-    return parse_gpx(text, slug)
-
-
-def list_map_slugs():
-    root = nc_propfind(MAPS_ROOT, 1)
+def list_map_entries():
+    root = nc_propfind(MAPS_ROOT, "infinity")
     if root is None:
         return []
     ns = {"d": "DAV:"}
-    slugs = []
+    base_prefix = nc_norm(MAPS_ROOT).rstrip("/") + "/"
+    entries = []
+    seen = set()
     for response in root.findall("d:response", ns):
         href = response.findtext("d:href", default="", namespaces=ns)
-        path = urllib.parse.unquote(href).rstrip("/")
-        if not path or "/" not in path:
-            continue
-        name = path.rsplit("/", 1)[-1]
-        if name in ("", "Maps"):
+        path = nc_norm(urllib.parse.unquote(href))
+        idx = path.find("/remote.php/dav/files/")
+        if idx != -1:
+            after_user = path[idx + len("/remote.php/dav/files/") :]
+            parts = after_user.split("/", 1)
+            path = "/" + parts[1] if len(parts) == 2 else "/"
+        if not path.startswith(base_prefix):
             continue
         is_dir = response.find(".//d:resourcetype/d:collection", ns) is not None
-        if not is_dir and "/Maps/" in path and name.endswith(".gpx"):
-            slug = name[:-4]
-            if slug and slug not in slugs:
-                slugs.append(slug)
-    return sorted(slugs)
+        rel = path[len(base_prefix) :].strip("/")
+        if is_dir or not rel.endswith(".gpx"):
+            continue
+        parts = rel.split("/")
+        if len(parts) == 2:
+            folder, filename = parts
+        elif len(parts) == 1:
+            folder, filename = "", parts[0]
+        else:
+            continue
+        slug = filename[:-4]
+        if not slug or path in seen:
+            continue
+        seen.add(path)
+        entries.append({"slug": slug, "folder": folder, "path": path})
+    return sorted(entries, key=lambda item: (item["slug"], item["folder"]))
+
+
+def load_map_by_slug(slug):
+    if not slug:
+        return None
+    for entry in list_map_entries():
+        if entry["slug"] == slug:
+            text = nc_get(entry["path"])
+            if text is not None:
+                return parse_gpx(text, slug, path=entry["path"])
+    return None
 
 
 def list_maps():
     maps = []
-    for slug in list_map_slugs():
+    for entry in list_map_entries():
+        text = nc_get(entry["path"])
+        if text is None:
+            continue
         try:
-            data = load_map_by_slug(slug)
+            maps.append(parse_gpx(text, entry["slug"], path=entry["path"]))
         except MapsError:
-            data = None
-        if data is not None:
-            maps.append(data)
+            continue
     return maps
 
 
 def load_map(ref):
-    slug = slugify(ref)
+    raw = str(ref or "").strip()
+    norm = nc_norm(raw)
+    if norm.startswith(MAPS_ROOT.rstrip("/") + "/") and norm.endswith(".gpx"):
+        text = nc_get(norm)
+        if text is not None:
+            slug = norm.rsplit("/", 1)[-1][:-4]
+            return parse_gpx(text, slug, path=norm)
+    slug = slugify(raw)
     if slug:
         data = load_map_by_slug(slug)
         if data is not None:
             return data
-    wanted = normalize_text(ref)
+    wanted = normalize_text(raw)
     for data in list_maps():
-        if data.get("slug") == ref or normalize_text(data.get("name", "")) == wanted:
+        folder = (
+            (data.get("path") or "").rsplit("/", 2)[-2]
+            if (data.get("path") or "").count("/") >= 2
+            else ""
+        )
+        if (
+            data.get("slug") == raw
+            or normalize_text(data.get("name", "")) == wanted
+            or normalize_text(folder) == wanted
+        ):
             return data
     raise MapsError(f"mappa non trovata: {ref} (usa list per l'elenco)")
 
@@ -553,7 +844,15 @@ def save_map(data):
         props = feature.setdefault("properties", {})
         if props.get("id"):
             feature["id"] = props["id"]
-    nc_put(map_path(slug), render_gpx(data))
+    target_path = map_path(slug, name=data.get("name"))
+    old_path = data.get("path")
+    nc_put(target_path, render_gpx(data))
+    data["path"] = target_path
+    if old_path and nc_norm(old_path) != nc_norm(target_path):
+        try:
+            nc_delete(old_path)
+        except MapsError:
+            pass
 
 
 def curl_json(url, params=None, post_data=None, timeout=30):
@@ -621,8 +920,20 @@ def extract_url(text):
 
 def curl_effective_url(url):
     args = [
-        "curl", "-sS", "-L", "--max-time", "25", "--max-redirs", "10",
-        "-A", BROWSER_UA, "-o", "/dev/null", "-w", "%{url_effective}", url,
+        "curl",
+        "-sS",
+        "-L",
+        "--max-time",
+        "25",
+        "--max-redirs",
+        "10",
+        "-A",
+        BROWSER_UA,
+        "-o",
+        "/dev/null",
+        "-w",
+        "%{url_effective}",
+        url,
     ]
     result = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if result.returncode != 0:
@@ -729,7 +1040,9 @@ def parse_overpass_links(url):
                 break
     if lat is None or lon is None:
         fragment = urllib.parse.unquote(parsed.fragment)
-        match = re.search(r"map=\d+(?:\.\d+)?/(-?\d+(?:\.\d+)?)/(-?\d+(?:\.\d+)?)", fragment)
+        match = re.search(
+            r"map=\d+(?:\.\d+)?/(-?\d+(?:\.\d+)?)/(-?\d+(?:\.\d+)?)", fragment
+        )
         if match:
             lat = float(match.group(1))
             lon = float(match.group(2))
@@ -753,18 +1066,24 @@ def distance_m(lat1, lon1, lat2, lon2):
     phi2 = math.radians(lat2)
     dphi = math.radians(lat2 - lat1)
     dlambda = math.radians(lon2 - lon1)
-    a = math.sin(dphi / 2.0) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlambda / 2.0) ** 2
+    a = (
+        math.sin(dphi / 2.0) ** 2
+        + math.cos(phi1) * math.cos(phi2) * math.sin(dlambda / 2.0) ** 2
+    )
     return 2.0 * radius * math.asin(min(1.0, math.sqrt(a)))
 
 
 def geocode_place(text):
-    result = nominatim_json("/search", {
-        "q": text,
-        "format": "jsonv2",
-        "limit": "1",
-        "accept-language": "it",
-        "addressdetails": "1",
-    })
+    result = nominatim_json(
+        "/search",
+        {
+            "q": text,
+            "format": "jsonv2",
+            "limit": "1",
+            "accept-language": "it",
+            "addressdetails": "1",
+        },
+    )
     if not isinstance(result, list) or not result:
         return None
     item = result[0]
@@ -775,14 +1094,17 @@ def geocode_place(text):
 
 
 def reverse_geocode(lat, lon):
-    result = nominatim_json("/reverse", {
-        "lat": f"{lat:.7f}",
-        "lon": f"{lon:.7f}",
-        "format": "jsonv2",
-        "zoom": "18",
-        "addressdetails": "1",
-        "accept-language": "it",
-    })
+    result = nominatim_json(
+        "/reverse",
+        {
+            "lat": f"{lat:.7f}",
+            "lon": f"{lon:.7f}",
+            "format": "jsonv2",
+            "zoom": "18",
+            "addressdetails": "1",
+            "accept-language": "it",
+        },
+    )
     if not isinstance(result, dict) or "error" in result:
         return None
     return result
@@ -826,7 +1148,9 @@ def make_point_from_coords(lat, lon, name=None, source="coords", source_url=None
     if reverse:
         raw_type = clean_text(reverse.get("type", ""))
         if raw_type:
-            category = TAG_LABELS.get(raw_type) or raw_type.replace("_", " ").capitalize()
+            category = (
+                TAG_LABELS.get(raw_type) or raw_type.replace("_", " ").capitalize()
+            )
         osm_type = str(reverse.get("osm_type") or "").lower()
         osm_id = reverse.get("osm_id")
         if osm_type in ("node", "way", "relation") and osm_id is not None:
@@ -862,7 +1186,11 @@ def overpass_request(query):
         elements = response.get("elements")
         if isinstance(elements, list):
             remark = str(response.get("remark") or "")
-            if not elements and remark and ("error" in remark.lower() or "timeout" in remark.lower()):
+            if (
+                not elements
+                and remark
+                and ("error" in remark.lower() or "timeout" in remark.lower())
+            ):
                 last_error = MapsError("Overpass: " + remark)
                 continue
             return elements
@@ -882,14 +1210,24 @@ def build_overpass_query(selectors, regexes, lat, lon, radius, out_limit):
 
 
 def format_osm_address(tags):
-    street = " ".join(filter(None, [
-        clean_text(tags.get("addr:street")),
-        clean_text(tags.get("addr:housenumber")),
-    ])).strip()
-    city = " ".join(filter(None, [
-        clean_text(tags.get("addr:postcode")),
-        clean_text(tags.get("addr:city")),
-    ])).strip()
+    street = " ".join(
+        filter(
+            None,
+            [
+                clean_text(tags.get("addr:street")),
+                clean_text(tags.get("addr:housenumber")),
+            ],
+        )
+    ).strip()
+    city = " ".join(
+        filter(
+            None,
+            [
+                clean_text(tags.get("addr:postcode")),
+                clean_text(tags.get("addr:city")),
+            ],
+        )
+    ).strip()
     parts = [part for part in (street, city) if part]
     if not parts and tags.get("addr:full"):
         return clean_text(tags.get("addr:full"))
@@ -912,30 +1250,53 @@ def poi_from_osm_element(element, fallback_category=""):
         return None
     raw_category = ""
     for key in (
-        "shop", "amenity", "tourism", "leisure", "railway", "office",
-        "healthcare", "craft", "historic", "public_transport", "emergency",
+        "shop",
+        "amenity",
+        "tourism",
+        "leisure",
+        "railway",
+        "office",
+        "healthcare",
+        "craft",
+        "historic",
+        "public_transport",
+        "emergency",
     ):
         if tags.get(key):
             raw_category = tags[key]
             break
     if raw_category:
-        category = TAG_LABELS.get(raw_category) or raw_category.replace("_", " ").capitalize()
+        category = (
+            TAG_LABELS.get(raw_category) or raw_category.replace("_", " ").capitalize()
+        )
     else:
         category = fallback_category
     name = clean_text(tags.get("name") or tags.get("brand") or tags.get("operator"))
     address = format_osm_address(tags)
     if not name:
         label = fallback_category or category or "Punto"
-        short_street = " ".join(filter(None, [
-            clean_text(tags.get("addr:street")),
-            clean_text(tags.get("addr:housenumber")),
-        ])).strip()
+        short_street = " ".join(
+            filter(
+                None,
+                [
+                    clean_text(tags.get("addr:street")),
+                    clean_text(tags.get("addr:housenumber")),
+                ],
+            )
+        ).strip()
         name = f"{label} ({short_street})" if short_street else label
     selected_tags = {}
     for key, value in tags.items():
         if key.startswith("addr:") or key in (
-            "operator", "brand", "opening_hours", "website", "phone", "ref",
-            "wheelchair", "cuisine", "vending",
+            "operator",
+            "brand",
+            "opening_hours",
+            "website",
+            "phone",
+            "ref",
+            "wheelchair",
+            "cuisine",
+            "vending",
         ):
             selected_tags[key] = value
     osm_key = f"{elem_type}/{elem_id}" if elem_type and elem_id is not None else None
@@ -954,7 +1315,9 @@ def poi_from_osm_element(element, fallback_category=""):
 
 def overpass_points(selectors, regexes, center, radius, limit, fallback_category=""):
     out_limit = min(300, max(100, limit * 4))
-    query = build_overpass_query(selectors, regexes, center[0], center[1], radius, out_limit)
+    query = build_overpass_query(
+        selectors, regexes, center[0], center[1], radius, out_limit
+    )
     elements = overpass_request(query)
     items = []
     seen = set()
@@ -990,7 +1353,9 @@ def nominatim_search(query, limit, center=None, radius=None):
         lat, lon = center[0], center[1]
         dlat = radius / 111320.0
         dlon = radius / (111320.0 * max(0.1, math.cos(math.radians(lat))))
-        params["viewbox"] = f"{lon - dlon:.6f},{lat + dlat:.6f},{lon + dlon:.6f},{lat - dlat:.6f}"
+        params["viewbox"] = (
+            f"{lon - dlon:.6f},{lat + dlat:.6f},{lon + dlon:.6f},{lat - dlat:.6f}"
+        )
         params["bounded"] = "1"
     result = nominatim_json("/search", params)
     if not isinstance(result, list):
@@ -1026,26 +1391,40 @@ def nominatim_search(query, limit, center=None, radius=None):
         selected_tags = {}
         for key, value in extra.items():
             if str(key) in (
-                "operator", "brand", "opening_hours", "website", "phone", "ref",
-                "wheelchair", "cuisine", "addr:street", "addr:housenumber",
-                "addr:city", "addr:postcode",
+                "operator",
+                "brand",
+                "opening_hours",
+                "website",
+                "phone",
+                "ref",
+                "wheelchair",
+                "cuisine",
+                "addr:street",
+                "addr:housenumber",
+                "addr:city",
+                "addr:postcode",
             ):
                 selected_tags[str(key)] = str(value)
         dedupe_key = osm_key or f"{lat:.5f},{lon:.5f},{normalize_text(name)}"
         if dedupe_key in seen:
             continue
         seen.add(dedupe_key)
-        items.append((dist, {
-            "lat": lat,
-            "lon": lon,
-            "name": name,
-            "address": display,
-            "category": category,
-            "source": "nominatim",
-            "source_url": None,
-            "osm": osm_key,
-            "tags": selected_tags,
-        }))
+        items.append(
+            (
+                dist,
+                {
+                    "lat": lat,
+                    "lon": lon,
+                    "name": name,
+                    "address": display,
+                    "category": category,
+                    "source": "nominatim",
+                    "source_url": None,
+                    "osm": osm_key,
+                    "tags": selected_tags,
+                },
+            )
+        )
     if center:
         items.sort(key=lambda item: item[0])
     return [point for _, point in items[:limit]]
@@ -1075,7 +1454,7 @@ def find_category_in_tokens(norm_tokens):
     for alias_tokens, data in category_entries():
         size = len(alias_tokens)
         for index in range(0, len(norm_tokens) - size + 1):
-            if norm_tokens[index:index + size] == alias_tokens:
+            if norm_tokens[index : index + size] == alias_tokens:
                 return index, index + size, data
     return None
 
@@ -1120,7 +1499,12 @@ def search_around(query, cat, center, radius, limit):
             cat2 = found[2]
             try:
                 points = overpass_points(
-                    cat2["selectors"], cat2["regexes"], center, radius, limit, cat2["label"]
+                    cat2["selectors"],
+                    cat2["regexes"],
+                    center,
+                    radius,
+                    limit,
+                    cat2["label"],
                 )
             except MapsError:
                 points = []
@@ -1139,7 +1523,9 @@ def search_text(query, center, radius, limit):
     if center is None:
         exact = exact_category(query)
         if exact is not None:
-            raise MapsError("specifica il luogo con --near <luogo> o coordinate (es. --near 'Milano')")
+            raise MapsError(
+                "specifica il luogo con --near <luogo> o coordinate (es. --near 'Milano')"
+            )
         split = split_category_location(query)
         if split:
             cat, location = split
@@ -1148,7 +1534,9 @@ def search_text(query, center, radius, limit):
                 if geo:
                     return search_around(query, cat, (geo[0], geo[1]), radius, limit)
             else:
-                raise MapsError("specifica il luogo con --near <luogo> o coordinate (es. --near 'Milano')")
+                raise MapsError(
+                    "specifica il luogo con --near <luogo> o coordinate (es. --near 'Milano')"
+                )
         points = nominatim_search(query, limit)
         if points:
             return points
@@ -1165,7 +1553,8 @@ def find_points(text, near_value, radius, limit):
         parsed = parse_url_input(url)
         if parsed["kind"] == "point":
             point = make_point_from_coords(
-                parsed["lat"], parsed["lon"],
+                parsed["lat"],
+                parsed["lon"],
                 name=parsed.get("name"),
                 source="google",
                 source_url=parsed.get("source_url") or url,
@@ -1195,7 +1584,7 @@ def parse_cli(args, value_opts=(), flag_opts=()):
     while index < len(args):
         token = args[index]
         if token == "--":
-            positional.extend(args[index + 1:])
+            positional.extend(args[index + 1 :])
             break
         if token.startswith("--"):
             if "=" in token:
@@ -1283,11 +1672,20 @@ def find_duplicate(features, point, name):
         dist = distance_m(lat, lon, flat, flon)
         props = feature.get("properties") or {}
         existing_name = normalize_text(props.get("name", ""))
-        if dist <= 15 and wanted_name and existing_name and (
-            wanted_name == existing_name or wanted_name in existing_name or existing_name in wanted_name
+        if (
+            dist <= 15
+            and wanted_name
+            and existing_name
+            and (
+                wanted_name == existing_name
+                or wanted_name in existing_name
+                or existing_name in wanted_name
+            )
         ):
             return feature
-        if dist <= 3 and (not wanted_name or not existing_name or wanted_name == existing_name):
+        if dist <= 3 and (
+            not wanted_name or not existing_name or wanted_name == existing_name
+        ):
             return feature
     return None
 
@@ -1311,10 +1709,16 @@ def merge_point_into_feature(feature, point, note=None):
     return changed
 
 
-def make_feature(point, existing_ids, name_override=None, category_override=None, note=None):
+def make_feature(
+    point, existing_ids, name_override=None, category_override=None, note=None
+):
     lat = round(float(point["lat"]), 7)
     lon = round(float(point["lon"]), 7)
-    name = clean_text(name_override) if name_override is not None else clean_text(point.get("name"))
+    name = (
+        clean_text(name_override)
+        if name_override is not None
+        else clean_text(point.get("name"))
+    )
     if not name:
         name = "Punto"
     category = (
@@ -1398,7 +1802,8 @@ def cmd_get(args):
         raise MapsError("uso: homelab-maps get <mappa>")
     data = load_map(positional[0])
     slug = data.get("slug")
-    text = nc_get(map_path(slug))
+    path = data.get("path") or map_path(slug, name=data.get("name"))
+    text = nc_get(path)
     if text is None:
         raise MapsError("file mappa non trovato: " + str(slug) + ".gpx")
     print(text.rstrip("\n"))
@@ -1418,11 +1823,15 @@ def cmd_find(args):
         maps = list_maps()
     matches = []
     for data in maps:
-        map_haystack = normalize_text(" ".join([
-            str(data.get("name") or ""),
-            str(data.get("slug") or ""),
-            str(data.get("description") or ""),
-        ]))
+        map_haystack = normalize_text(
+            " ".join(
+                [
+                    str(data.get("name") or ""),
+                    str(data.get("slug") or ""),
+                    str(data.get("description") or ""),
+                ]
+            )
+        )
         for feature in data.get("features", []):
             try:
                 feature_coords(feature)
@@ -1447,10 +1856,12 @@ def cmd_find(args):
     if not matches:
         print("nessun punto trovato")
         return
-    matches.sort(key=lambda item: (
-        item[0],
-        normalize_text((item[1].get("properties") or {}).get("name", "")),
-    ))
+    matches.sort(
+        key=lambda item: (
+            item[0],
+            normalize_text((item[1].get("properties") or {}).get("name", "")),
+        )
+    )
     for slug, feature in matches:
         print(slug + "\t" + feature_line(feature))
 
@@ -1458,7 +1869,9 @@ def cmd_find(args):
 def cmd_create(args):
     positional, opts = parse_cli(args, value_opts=("name", "desc"))
     if not positional:
-        raise MapsError("uso: homelab-maps create <nome|slug> [--name <nome>] [--desc <testo>]")
+        raise MapsError(
+            "uso: homelab-maps create <nome|slug> [--name <nome>] [--desc <testo>]"
+        )
     raw_name = " ".join(positional).strip()
     slug = slugify(raw_name)
     if not slug:
@@ -1469,11 +1882,22 @@ def cmd_create(args):
     display_name = clean_text(opts.get("name")) or clean_text(raw_name)
     normalized_name = normalize_text(display_name)
     generic_names = {
-        "mappa", "mappe", "map", "maps", "test", "prova", "nuova",
-        "nuova mappa", "senza titolo", "untitled", "none",
+        "mappa",
+        "mappe",
+        "map",
+        "maps",
+        "test",
+        "prova",
+        "nuova",
+        "nuova mappa",
+        "senza titolo",
+        "untitled",
+        "none",
     }
     if len(normalized_name) < 3 or normalized_name in generic_names:
-        raise MapsError("nome mappa non significativo: usa un nome descrittivo (es. 'Tabaccherie Milano Centro')")
+        raise MapsError(
+            "nome mappa non significativo: usa un nome descrittivo (es. 'Tabaccherie Milano Centro')"
+        )
     data = {
         "type": "FeatureCollection",
         "name": display_name,
@@ -1490,7 +1914,9 @@ def cmd_create(args):
 def cmd_search(args):
     positional, opts = parse_cli(args, value_opts=("near", "radius", "limit"))
     if not positional:
-        raise MapsError("uso: homelab-maps search <input> [--near <luogo>] [--radius M] [--limit N]")
+        raise MapsError(
+            "uso: homelab-maps search <input> [--near <luogo>] [--radius M] [--limit N]"
+        )
     radius = int_option(opts, "radius", 1000, 50, 50000)
     limit = int_option(opts, "limit", 25, 1, 100)
     points = find_points(" ".join(positional), opts.get("near"), radius, limit)
@@ -1523,7 +1949,9 @@ def cmd_add(args):
         raise MapsError("nessun punto da aggiungere")
     name_override = opts.get("name")
     if name_override is not None and len(points) > 1:
-        raise MapsError("--name richiede un singolo punto: usa --limit 1 o coordinate/link")
+        raise MapsError(
+            "--name richiede un singolo punto: usa --limit 1 o coordinate/link"
+        )
     category_override = opts.get("category")
     note = opts.get("note")
     existing_ids = {feature_id(feature) for feature in data.get("features", [])}
@@ -1531,7 +1959,11 @@ def cmd_add(args):
     updated = []
     present = []
     for point in points:
-        point_name = clean_text(name_override) if name_override is not None else clean_text(point.get("name"))
+        point_name = (
+            clean_text(name_override)
+            if name_override is not None
+            else clean_text(point.get("name"))
+        )
         if not point_name:
             point_name = "Punto"
         duplicate = find_duplicate(data.get("features", []), point, point_name)
@@ -1553,7 +1985,9 @@ def cmd_add(args):
         added.append(feature)
     if added or updated:
         save_map(data)
-    print(f"aggiunti: {len(added)}, aggiornati: {len(updated)}, già presenti: {len(present)}")
+    print(
+        f"aggiunti: {len(added)}, aggiornati: {len(updated)}, già presenti: {len(present)}"
+    )
     for feature in added:
         print("+ " + feature_line(feature))
     for feature in updated:
@@ -1567,7 +2001,9 @@ def cmd_remove(args):
     if not positional:
         raise MapsError("uso: homelab-maps remove <mappa> <id...> [--all] --confirm")
     if not opts.get("confirm"):
-        raise MapsError("conferma richiesta: homelab-maps remove <mappa> <id...> [--all] --confirm")
+        raise MapsError(
+            "conferma richiesta: homelab-maps remove <mappa> <id...> [--all] --confirm"
+        )
     data = load_map(positional[0])
     wanted = set(positional[1:])
     remove_all = bool(opts.get("all"))
@@ -1598,7 +2034,16 @@ def cmd_delete(args):
         raise MapsError("conferma richiesta: homelab-maps delete <mappa> --confirm")
     data = load_map(positional[0])
     slug = data.get("slug")
-    nc_delete(map_path(slug))
+    path = data.get("path") or map_path(slug, name=data.get("name"))
+    nc_delete(path)
+    folder = path.rsplit("/", 1)[0]
+    if nc_norm(folder) != nc_norm(MAPS_ROOT):
+        listing = nc_propfind(folder, 1)
+        if listing is not None and len(listing.findall("{DAV:}response")) <= 1:
+            try:
+                nc_delete(folder)
+            except MapsError:
+                pass
     print("mappa eliminata: " + str(slug))
 
 
@@ -1610,7 +2055,8 @@ def cmd_export(args):
         raise MapsError("formato unico: gpx")
     data = load_map(positional[0])
     slug = data.get("slug")
-    text = nc_get(map_path(slug))
+    path = data.get("path") or map_path(slug, name=data.get("name"))
+    text = nc_get(path)
     if text is None:
         raise MapsError(f"file non trovato su Nextcloud: {slug}.gpx")
     os.makedirs(OUTDIR, exist_ok=True)
@@ -1618,6 +2064,55 @@ def cmd_export(args):
     with open(destination, "w", encoding="utf-8") as handle:
         handle.write(text)
     print(destination)
+
+
+def cmd_sync(args):
+    positional, opts = parse_cli(args, value_opts=("category",))
+    if len(positional) != 1:
+        raise MapsError("uso: homelab-maps sync <mappa> [--category <categoria>]")
+    data = load_map(positional[0])
+    features = data.get("features", [])
+    if not features:
+        print("nessun punto da sincronizzare")
+        return
+    default_cat = clean_text(
+        opts.get("category") or data.get("name") or data.get("slug")
+    )
+    existing = maps_list_favorites()
+    seen = set()
+    for fav in existing:
+        try:
+            flat = round(float(fav.get("lat")), 5)
+            flng = round(float(fav.get("lng")), 5)
+            fname = normalize_text(fav.get("name", ""))
+            seen.add((flat, flng, fname))
+        except (TypeError, ValueError):
+            continue
+    created = 0
+    skipped = 0
+    for feature in features:
+        try:
+            lat, lon = feature_coords(feature)
+        except MapsError:
+            continue
+        props = feature.get("properties") or {}
+        name = clean_text(props.get("name") or props.get("id") or "Punto")
+        comment_parts = [
+            clean_text(props.get(k))
+            for k in ("address", "description")
+            if clean_text(props.get(k))
+        ]
+        comment = " - ".join(comment_parts)
+        cat = clean_text(opts.get("category") or default_cat)
+        key = (round(lat, 5), round(lon, 5), normalize_text(name))
+        if key in seen:
+            skipped += 1
+            continue
+        maps_create_favorite(name=name, lat=lat, lon=lon, category=cat, comment=comment)
+        seen.add(key)
+        created += 1
+        print(f"+ {name}\t{lat:.6f}\t{lon:.6f}\t{cat}")
+    print(f"sincronizzati: {created}, già presenti: {skipped}")
 
 
 USAGE = """uso: homelab-maps <comando> [argomenti]
@@ -1630,6 +2125,7 @@ comandi:
   search <input> [--near <luogo|lat,lon>] [--radius M] [--limit N]
   add <mappa> <input> [--near <luogo|lat,lon>] [--radius M] [--limit N] [--name <nome>] [--category <cat>] [--note <testo>]
   remove <mappa> <id...> [--all] --confirm
+  sync <mappa> [--category <cat>]
   delete <mappa> --confirm
   export <mappa> [gpx]"""
 
@@ -1654,6 +2150,7 @@ def main(argv):
         "remove": cmd_remove,
         "delete": cmd_delete,
         "export": cmd_export,
+        "sync": cmd_sync,
     }
     handler = handlers.get(command)
     if handler is None:
