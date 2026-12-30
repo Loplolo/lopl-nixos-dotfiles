@@ -6,7 +6,6 @@
 }: let
   alert = import ./alert.nix {inherit config pkgs;};
   sandbox = import ./sandbox.nix;
-  alertEnv = config.sops.templates."security-alert-env".path;
 
   watched =
     [
@@ -29,7 +28,6 @@
       "podman-interpelli-bot"
       "tailscaled"
       "sshd"
-      "status-bot"
     ]
     ++ lib.filter (lib.hasPrefix "cloudflared-tunnel-") (lib.attrNames config.systemd.services);
 
@@ -122,39 +120,6 @@
     '';
   };
 
-  status-bot = pkgs.writeShellApplication {
-    name = "status-bot";
-    runtimeInputs = with pkgs; [coreutils curl jq status-report alert];
-    excludeShellChecks = ["SC1091"];
-    text = ''
-      . ${alertEnv}
-      state="$STATE_DIRECTORY/offset"
-      offset=$(cat "$state" 2>/dev/null || echo 0)
-
-      api() {
-        printf 'url = "https://api.telegram.org/bot%s/%s"\n' "$TG_TOKEN" "$1" |
-          curl -fsS --max-time 70 -K - "''${@:2}"
-      }
-
-      while true; do
-        if ! resp=$(api getUpdates --data-urlencode "offset=$offset" \
-          --data-urlencode "timeout=55" --data-urlencode 'allowed_updates=["message"]'); then
-          sleep 15
-          continue
-        fi
-        while IFS=$'\t' read -r id chat text; do
-          offset=$((id + 1))
-          echo "$offset" >"$state"
-          [ "$chat" = "$TG_CHAT" ] || continue
-          case "$text" in
-            /status*) status-report 2>&1 | security-alert ;;
-            /start* | /help*) security-alert "/status" ;;
-          esac
-        done < <(printf '%s' "$resp" | jq -r '.result[] |
-          [.update_id, (.message.chat.id // "" | tostring), (.message.text // "" | gsub("[\t\n]"; " "))] | @tsv')
-      done
-    '';
-  };
 in {
   environment.systemPackages = [status-report];
 
@@ -171,18 +136,4 @@ in {
       };
   };
 
-  systemd.services.status-bot = {
-    description = "Telegram status bot";
-    wantedBy = ["multi-user.target"];
-    wants = ["network-online.target"];
-    after = ["network-online.target"];
-    serviceConfig =
-      sandbox
-      // {
-        ExecStart = lib.getExe status-bot;
-        Restart = "always";
-        RestartSec = 30;
-        StateDirectory = "status-bot";
-      };
-  };
 }

@@ -12,6 +12,8 @@
     ./services/syncthing.nix
     ./services/homeassistant.nix
     ./services/microbin.nix
+    ./services/openclaw.nix
+    ./services/searxng.nix
     ./services/forgejo.nix
     ./services/collabora.nix
     ./services/backup.nix
@@ -33,6 +35,7 @@
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF3JAfNH9UYSk1Vmf/TcZ8cpQiCpb8qjy9Qx2n21A16R lopl@pris"
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAAuB78grSfPRlpVI4f4wzOjCidHECOeJm3sc5R978I3 lopl@rachael"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPO/hPxXKVlnxPIxB80exKG1fZkJd37GuMR+a319ZGJh lopl@pixel9"
     ];
   };
 

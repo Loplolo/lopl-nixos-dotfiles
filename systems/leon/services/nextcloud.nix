@@ -26,8 +26,10 @@
         contacts
         tasks
         notes
+        bookmarks
         deck
         groupfolders
+        maps
         richdocuments
         ;
 
